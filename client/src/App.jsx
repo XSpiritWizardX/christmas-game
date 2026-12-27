@@ -37,15 +37,18 @@ const COLOR_LOOKUP = PLAYER_COLORS.reduce((acc, color) => {
 
 import { levels, heroes, festivalTrack, playBell } from "./festival";
 
+const SOFT_CHRISTMAS_TRACK = "/assets/audio/soft-christmas-song-no-copyright-music-437579.mp3";
 const MUSIC_TRACKS = {
-  menu: "/assets/audio/gamergang-silent-moments-258504.mp3",
-  lobby: "/assets/audio/The_Christmas_Spirit_is_Here_2025-12-23T171642.wav",
+  menu: SOFT_CHRISTMAS_TRACK,
+  lobby: SOFT_CHRISTMAS_TRACK,
+  workshop: "/assets/audio/The_Christmas_Spirit_is_Here_2025-12-23T171642.wav",
+  bonus: "/assets/audio/gamergang-silent-moments-258504.mp3",
   trails: "/assets/audio/i-love-my-8-bit-game-console-301272.mp3",
   snowball: "/assets/audio/chiptune-symphony-8bit-game-theme-music-381366.mp3",
   hunt: "/assets/audio/christmas-snowball-fight-loop-125954.mp3",
   hill: "/assets/audio/gamergang-echoes-of-tomorrow-258508.mp3",
   thin_ice: "/assets/audio/round-ice.wav",
-  light: "/assets/audio/soft-christmas-song-no-copyright-music-437579.mp3",
+  light: SOFT_CHRISTMAS_TRACK,
   ice: "/assets/audio/retro-chiptune-adventure-8-bit-video-game-music-318059.mp3",
   survival: "/assets/audio/A_Gamers_Christmas_Wish_2025-12-23T170832.wav"
 };
@@ -415,8 +418,9 @@ export default function App() {
     if (counting) return festivalTrack("countdown");
     if (room.status === "lobby") return MUSIC_TRACKS.lobby;
     const roundType = room.roundType || "lobby";
+    if (MUSIC_TRACKS[roundType]) return MUSIC_TRACKS[roundType];
     if (levels[roundType]) return festivalTrack(roundType);
-    return MUSIC_TRACKS[roundType] || MUSIC_TRACKS.lobby;
+    return MUSIC_TRACKS.workshop;
   }, [room?.roundType, room?.status, counting]);
 
   useEffect(() => {
